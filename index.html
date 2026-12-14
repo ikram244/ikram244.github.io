@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ikram Bouhadri — Ingénieure IA, Data &amp; Développement</title>
+<meta name="description" content="Portfolio d'Ikram Bouhadri, élève-ingénieure ISIC à l'ENSA El Jadida : IA appliquée, data et développement. Recherche un stage PFE de 6 mois dès février 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#5a1428; --wine-2:#7a1f3a; --wine-3:#8a2c48;
+  --rose:#f0c9d5; --rose-2:#e7a9bd; --blush:#fbf5f6; --blush-2:#f6e9ed;
+  --ink:#1c1317; --text:#4a3f43; --muted:#6e5a61; --line:#ead9df; --white:#fff;
+  --radius:16px; --shadow:0 10px 30px rgba(90,20,40,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--blush);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--wine-3)}
+a:hover{color:var(--wine)}
+img{max-width:100%;display:block}
+.container{width:min(1120px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--wine);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:12px}
+
+/* NAV */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(251,245,246,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:.5px}
+.logo span.mark{width:36px;height:36px;border-radius:10px;background:var(--wine);color:#fff;display:grid;place-items:center;font-size:14px;letter-spacing:1px}
+.menu{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.menu a{text-decoration:none;color:var(--text);font-weight:600;font-size:14px;padding:10px 12px;border-radius:10px}
+.menu a:hover{background:var(--blush-2);color:var(--wine)}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:12px;border:2px solid transparent;transition:transform .15s ease,background .15s ease;min-height:44px;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--wine);color:#fff}
+.btn-primary:hover{background:var(--wine-2);color:#fff}
+.btn-ghost{border-color:var(--wine-3);color:var(--wine)}
+.btn-ghost:hover{background:var(--blush-2)}
+.btn-sm{padding:8px 14px;font-size:14px;min-height:40px}
+.menu .btn{margin-left:6px}
+.menu a.btn-primary,.menu a.btn-primary:hover{color:#fff;background:var(--wine)}
+.menu a.btn-primary:hover{background:var(--wine-2)}
+.nav-toggle{display:none;background:none;border:2px solid var(--line);border-radius:10px;width:44px;height:44px;cursor:pointer}
+@media (max-width:860px){
+  .nav-toggle{display:grid;place-items:center}
+  .menu{display:none;position:absolute;left:0;right:0;top:64px;background:var(--blush);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px 20px 16px}
+  .menu.open{display:flex}
+  .menu .btn{margin:6px 0 0;justify-content:center}
+}
+
+/* HERO */
+.hero{padding:72px 0 56px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--wine);font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#2f9e6b;box-shadow:0 0 0 4px rgba(47,158,107,.15)}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.05;letter-spacing:-1px;color:var(--ink);margin:18px 0 10px;font-weight:800}
+.hero .role{font-size:clamp(14px,1.6vw,17px);letter-spacing:4px;text-transform:uppercase;font-weight:700;color:var(--wine-3);margin:0 0 18px}
+.hero p.lead{font-size:18px;max-width:600px;margin:0 0 28px;color:var(--text)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.facts div strong{display:block;color:var(--ink);font-size:15px}
+.facts div span{font-size:14px;color:var(--muted)}
+.portrait{position:relative;justify-self:center;width:min(340px,80vw);aspect-ratio:1}
+.portrait::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 200deg,var(--rose),var(--wine-3),var(--rose));opacity:.9}
+.portrait::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:var(--blush)}
+.portrait img{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:var(--shadow)}
+@media (max-width:860px){.hero{padding:40px 0}.hero-grid{grid-template-columns:1fr}.portrait{order:-1;width:200px}}
+
+/* SECTIONS */
+section.block{padding:80px 0}
+section.block.alt{background:#fff;border-block:1px solid var(--line)}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--wine-3);margin:0 0 10px}
+h2.title{font-size:clamp(28px,3.4vw,38px);line-height:1.15;color:var(--ink);margin:0 0 14px;letter-spacing:-.5px}
+.sub{max-width:680px;margin:0 0 40px;color:var(--muted);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{font-size:13px;font-weight:600;color:var(--wine);background:var(--blush-2);border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.about-grid p{margin:0 0 16px;font-size:17px}
+.focus{display:grid;gap:14px}
+.focus article{display:flex;gap:16px;background:var(--blush);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.focus .ico{flex:0 0 44px;height:44px;border-radius:12px;background:var(--wine);display:grid;place-items:center}
+.focus h3{margin:0 0 4px;font-size:17px;color:var(--ink)}
+.focus p{margin:0;font-size:15px;color:var(--muted)}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}}
+
+/* EXPERIENCE */
+.timeline{position:relative;display:grid;gap:28px}
+.timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.job{position:relative;padding-left:44px}
+.job::before{content:"";position:absolute;left:4px;top:26px;width:16px;height:16px;border-radius:50%;background:var(--wine-3);box-shadow:0 0 0 5px var(--blush)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow)}
+.job-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.job-head h3{margin:0;font-size:20px;color:var(--ink);letter-spacing:.3px}
+.job-head h3 span{font-weight:600;color:var(--muted);font-size:16px}
+.date{font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap}
+.job .mission{margin:6px 0 14px;font-weight:700;color:var(--wine-3)}
+.job ul.points{margin:0 0 18px;padding-left:20px}
+.job ul.points li{margin-bottom:6px}
+.job-foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-top:4px}
+
+/* PROJECTS */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.filters button{font-family:inherit;font-size:14px;font-weight:700;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer;min-height:44px}
+.filters button[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+.featured{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.proj{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.proj .band{height:8px;background:linear-gradient(90deg,var(--wine),var(--rose-2))}
+.proj .body{padding:24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.proj .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.proj h3{margin:0;font-size:21px;color:var(--ink)}
+.proj p{margin:0}
+.proj ul.points{margin:0;padding-left:20px}
+.proj ul.points li{margin-bottom:4px}
+.proj .links{margin-top:auto;padding-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid3 .proj h3{font-size:18px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--muted);background:var(--blush);border:1px solid var(--line);border-radius:6px;padding:2px 8px;text-transform:none;letter-spacing:0}
+.proj[hidden]{display:none}
+@media (max-width:960px){.grid3{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.featured,.grid3{grid-template-columns:1fr}}
+
+/* CERTIFICATIONS */
+.cert-group{margin-bottom:36px}
+.cert-group h3{font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--ink);margin:0 0 16px}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.cert{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;text-decoration:none;color:var(--text);transition:transform .15s ease,box-shadow .15s ease}
+.cert:hover{transform:translateY(-3px);box-shadow:var(--shadow);color:var(--text)}
+.cert .badge{width:112px;height:112px;display:grid;place-items:center;border-radius:50%;background:var(--blush-2)}
+.cert .badge img{width:112px;height:112px;object-fit:contain}
+.cert strong{color:var(--ink);font-size:15px;line-height:1.35}
+.cert .issuer{font-size:13px;color:var(--muted)}
+.cert .verify{font-size:13px;font-weight:700;color:var(--wine-3)}
+.cert.lab{border-color:var(--rose-2)}
+
+/* SKILLS */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.skill{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.skill h3{margin:0 0 14px;font-size:17px;color:var(--ink)}
+@media (max-width:960px){.skills{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.skills{grid-template-columns:1fr}}
+
+/* EDUCATION */
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.edu .card h3{margin:0 0 4px;color:var(--ink);font-size:19px}
+.edu .card p{margin:6px 0 0}
+@media (max-width:760px){.edu{grid-template-columns:1fr}}
+
+/* CONTACT */
+.contact{background:linear-gradient(160deg,#3a0f1d 0%,#5a1428 50%,#7a1f3a 100%);color:#f7eaee;border-radius:24px;padding:56px clamp(24px,5vw,64px);display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.contact h2{color:#fff;font-size:clamp(28px,3.4vw,38px);margin:0 0 12px;line-height:1.15}
+.contact p{margin:0;font-size:17px;color:#f2dce3}
+.contact .eyebrow{color:var(--rose)}
+.contact ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.contact li a,.contact li span{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:14px 18px;border-radius:14px;font-weight:600;min-height:44px}
+.contact li a:hover{background:rgba(255,255,255,.16);color:#fff}
+.contact svg{flex:0 0 20px}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+footer{padding:36px 0 48px;text-align:center;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="nav">
+  <div class="container nav-in">
+    <a class="logo" href="#top"><span class="mark">IB</span>Ikram Bouhadri</a>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a1428" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <a href="#apropos">À propos</a>
+      <a href="#experience">Expérience</a>
+      <a href="#projets">Projets</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#competences">Compétences</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-primary btn-sm" href="assets/CV_Ikram_Bouhadri_PFE_2027.pdf" target="_blank" rel="noopener">Mon CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <span class="pill"><span class="dot" aria-hidden="true"></span>Disponible · Stage PFE de 6 mois dès février 2027</span>
+      <h1>Ikram Bouhadri</h1>
+      <p class="role">Ingénieure IA, Data &amp; Développement</p>
+      <p class="lead">Élève-ingénieure en dernière année à l'ENSA El Jadida. Je conçois des solutions d'IA et de data, et je les intègre dans des applications complètes, de la donnée brute jusqu'à l'interface utilisée sur le terrain.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="assets/CV_Ikram_Bouhadri_PFE_2027.pdf" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+          Télécharger mon CV</a>
+        <a class="btn btn-ghost" href="#projets">Voir mes projets</a>
+        <a class="btn btn-ghost" href="#contact">Me contacter</a>
+      </div>
+      <div class="facts">
+        <div><strong>ENSA El Jadida</strong><span>Cycle ingénieur ISIC</span></div>
+        <div><strong>Groupe OCP</strong><span>Deux stages à Jorf Lasfar</span></div>
+        <div><strong>AWS &amp; Google Cloud</strong><span>Badges cloud, IA et sécurité</span></div>
+      </div>
+    </div>
+    <div class="portrait"><img src="assets/photo.png" alt="Portrait d'Ikram Bouhadri" width="400" height="400"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="block alt" id="apropos">
+  <div class="container about-grid">
+    <div>
+      <p class="eyebrow">À propos</p>
+      <h2 class="title">Des modèles d'IA qui servent vraiment, dans de vraies applications</h2>
+      <p>Je suis en dernière année du cycle ingénieur en Ingénierie des Systèmes d'Information et de Communication (ISIC) à l'ENSA El Jadida. Ma formation couvre l'IA, le développement, le cloud, les réseaux et le DevOps.</p>
+      <p>Ce qui me motive, c'est de partir d'un problème concret, de comprendre les données qui l'entourent, puis de livrer un outil que les gens utilisent. C'est ce que j'ai fait chez OCP avec KOFERT Control : un modèle de Machine Learning intégré à une plateforme web pensée pour les opérateurs.</p>
+      <p>Je recherche un <strong>stage PFE de 6 mois à partir de février 2027</strong>, en IA, data ou développement.</p>
+    </div>
+    <div class="focus">
+      <article>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v1a3 3 0 0 1-1 5.2V17a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-.8A3 3 0 0 1 5 11v-1a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4z"/><path d="M12 7v14"/></svg></div>
+        <div><h3>IA appliquée</h3><p>Machine Learning, Deep Learning, vision par ordinateur et IA générative (RAG, LLM, agents).</p></div>
+      </article>
+      <article>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div>
+        <div><h3>Développement full-stack</h3><p>API REST (FastAPI, Flask, Spring Boot), interfaces web et mobiles (React, React Native, Flutter).</p></div>
+      </article>
+      <article>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></svg></div>
+        <div><h3>Cloud &amp; déploiement</h3><p>Docker, Git, automatisation n8n, AWS et sécurité cloud sur Google Cloud.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="block" id="experience">
+  <div class="container">
+    <p class="eyebrow">Expérience</p>
+    <h2 class="title">Stages en entreprise</h2>
+    <p class="sub">Deux stages au sein du Groupe OCP à Jorf Lasfar, d'abord en réseaux, puis en IA et développement sur une problématique industrielle réelle.</p>
+    <div class="timeline">
+      <div class="job">
+        <article class="card">
+          <div class="job-head">
+            <h3>GROUPE OCP <span>· Complexe KOFERT, Jorf Lasfar</span></h3>
+            <span class="date">Juillet – septembre 2026</span>
+          </div>
+          <p class="mission">KOFERT Control : plateforme industrielle intelligente pour l'assistance aux opérateurs</p>
+          <p>Dans l'unité de concentration d'acide phosphorique, la densité de l'acide était corrigée à la main, par essais successifs, et les mesures de laboratoire circulaient par photo. J'ai conçu et développé une plateforme qui centralise ces données et propose aux opérateurs les réglages à appliquer.</p>
+          <ul class="points">
+            <li><strong>Modèle de correction :</strong> Random Forest multi-sorties, un modèle par échelon, qui propose directement les ajustements des paramètres de conduite pour atteindre la densité cible.</li>
+            <li><strong>Données industrielles :</strong> fusion et nettoyage des historiques SCADA et laboratoire, règles métier validées avec les opérateurs.</li>
+            <li><strong>Apprentissage continu :</strong> chaque correction refusée par un opérateur, avec les valeurs réellement appliquées, alimente un réentraînement par lot.</li>
+            <li><strong>Chatbot assistant :</strong> RAG sur une base de connaissance métier et appel d'outils (API Groq), en français, anglais ou darija.</li>
+            <li><strong>Plateforme web :</strong> 4 profils (administrateur, opérateur, technicien de laboratoire, stagiaire), saisie et suivi des mesures, alertes, graphiques et export Excel.</li>
+          </ul>
+          <div class="job-foot">
+            <ul class="chips" aria-label="Technologies">
+              <li>Python</li><li>Scikit-learn</li><li>Flask</li><li>MySQL</li><li>JavaScript</li><li>Chart.js</li><li>RAG</li><li>API Groq</li>
+            </ul>
+            <a class="btn btn-ghost btn-sm" href="assets/Rapport_Stage_KOFERT_2026.pdf" target="_blank" rel="noopener">Rapport de stage (PDF)</a>
+          </div>
+        </article>
+      </div>
+      <div class="job">
+        <article class="card">
+          <div class="job-head">
+            <h3>GROUPE OCP <span>· Jorf Lasfar</span></h3>
+            <span class="date">Juin – juillet 2025</span>
+          </div>
+          <p class="mission">Réseaux &amp; supervision informatique</p>
+          <ul class="points">
+            <li>Supervision d'un réseau virtuel avec GNS3 et PRTG Network Monitor.</li>
+            <li>Configuration SNMP sur switch Cisco, simulation de pannes et analyse de trafic (VMware).</li>
+          </ul>
+          <div class="job-foot">
+            <ul class="chips" aria-label="Technologies"><li>GNS3</li><li>PRTG</li><li>SNMP</li><li>Cisco</li><li>VMware</li></ul>
+            <a class="btn btn-ghost btn-sm" href="images/Rapport_Stage_OCP.pdf" target="_blank" rel="noopener">Rapport de stage (PDF)</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="block alt" id="projets">
+  <div class="container">
+    <p class="eyebrow">Projets</p>
+    <h2 class="title">Projets académiques et personnels</h2>
+    <p class="sub">De l'IA à l'IoT en passant par le web et le mobile. Les projets d'équipe sont indiqués comme tels.</p>
+    <div class="filters" role="group" aria-label="Filtrer les projets">
+      <button type="button" data-filter="all" aria-pressed="true">Tous</button>
+      <button type="button" data-filter="ia" aria-pressed="false">IA &amp; Data</button>
+      <button type="button" data-filter="web" aria-pressed="false">Web &amp; Mobile</button>
+      <button type="button" data-filter="iot" aria-pressed="false">IoT</button>
+    </div>
+
+    <div class="featured">
+      <article class="proj" data-cat="ia web">
+        <div class="band" aria-hidden="true"></div>
+        <div class="body">
+          <div class="meta"><span>PFA 2026</span><span class="tag">Projet d'équipe · 3 personnes</span></div>
+          <h3>TrustGuard — Détection de fraude bancaire</h3>
+          <p>Plateforme IA multi-couches qui analyse les transactions, vérifie l'identité du client et contrôle les chèques avant d'alerter automatiquement.</p>
+          <ul class="points">
+            <li>Scoring XGBoost et détection d'anomalies par autoencoder (PyTorch).</li>
+            <li>Vérification faciale (DeepFace) et de signature (réseau siamois).</li>
+            <li>Analyse de chèques : OCR et détection de falsification (ELA).</li>
+            <li>API FastAPI, alertes n8n (email, SMS, WhatsApp), app mobile React Native.</li>
+          </ul>
+          <ul class="chips"><li>XGBoost</li><li>PyTorch</li><li>FastAPI</li><li>React Native</li><li>n8n</li></ul>
+          <div class="links"><a class="btn btn-ghost btn-sm" href="https://github.com/wijdanelamsaadi-commits/FraudShield" target="_blank" rel="noopener">Code sur GitHub</a></div>
+        </div>
+      </article>
+      <article class="proj" data-cat="iot ia">
+        <div class="band" aria-hidden="true"></div>
+        <div class="body">
+          <div class="meta"><span>2026</span><span class="tag">IoT · Vision · Simulation</span></div>
+          <h3>Smart Traffic — Feu intelligent IoT</h3>
+          <p>Un feu tricolore qui s'adapte au trafic réel, testé sur le jumeau numérique d'un carrefour.</p>
+          <ul class="points">
+            <li>Comptage de véhicules et piétons par vision (YOLO) à partir d'une vidéo de carrefour.</li>
+            <li>Jumeau numérique d'un carrefour réel dans SUMO, importé depuis OpenStreetMap.</li>
+            <li>Contrôleur de feux adaptatif en Python, appliqué à SUMO et aux LED d'un ESP32 via MQTT.</li>
+            <li>Comparaison avec des feux à temps fixe ; tableaux de bord Node-RED et Streamlit.</li>
+          </ul>
+          <ul class="chips"><li>YOLO</li><li>SUMO</li><li>ESP32</li><li>MQTT</li><li>Streamlit</li></ul>
+          <div class="links"><a class="btn btn-ghost btn-sm" href="https://github.com/ikram244/smart-traffic-iot" target="_blank" rel="noopener">Code sur GitHub</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid3">
+      <article class="proj" data-cat="ia">
+        <div class="body">
+          <div class="meta"><span>IA générative</span></div>
+          <h3>Chatbot RAG pour étudiants</h3>
+          <p>Assistant intelligent qui répond aux questions des étudiants de l'ENSAJ à partir de documents de l'école.</p>
+          <ul class="chips"><li>Python</li><li>Streamlit</li><li>RAG</li><li>LLM</li></ul>
+          <div class="links"><a class="btn btn-ghost btn-sm" href="https://github.com/ouma-bg/ensaj-chatbot-streamlit" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+      </article>
+      <article class="proj" data-cat="ia">
+        <div class="body">
+          <div class="meta"><span>Deep Learning</span></div>
+          <h3>Détection de pneumonie</h3>
+          <p>Réseau de neurones convolutif qui classe des radiographies thoraciques, exposé via une API.</p>
+          <ul class="chips"><li>TensorFlow</li><li>Keras</li><li>CNN</li><li>FastAPI</li></ul>
+          <div class="links"><a class="btn btn-ghost btn-sm" href="https://github.com/ouma-bg/pneumonia-detection-fastapi" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+      </article>
+      <article class="proj" data-cat="web">
+        <div class="body">
+          <div class="meta"><span>Web</span></div>
+          <h3>ENSAJ Event</h3>
+          <p>Plateforme web de gestion des activités et événements parascolaires de l'ENSA El Jadida.</p>
+          <ul class="chips"><li>PHP POO</li><li>MySQL</li><li>Bootstrap</li></ul>
+          <div class="links">
+            <a class="btn btn-ghost btn-sm" href="https://github.com/ikram244/app_ensaj_events" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-ghost btn-sm" href="images/Gestion_Events_ENSAJ_Rapport.pdf" target="_blank" rel="noopener">Rapport</a>
+          </div>
+        </div>
+      </article>
+      <article class="proj" data-cat="web">
+        <div class="body">
+          <div class="meta"><span>Web</span></div>
+          <h3>Waqt Al Khayr</h3>
+          <p>Application communautaire qui met en relation des personnes avec des services de bénévolat et d'entraide.</p>
+          <ul class="chips"><li>React</li><li>JavaScript</li></ul>
+          <div class="links"><a class="btn btn-ghost btn-sm" href="https://github.com/ouma-bg/WA9T_LKHIR" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+      </article>
+      <article class="proj" data-cat="web">
+        <div class="body">
+          <div class="meta"><span>Mobile</span></div>
+          <h3>Vaccination Reminder</h3>
+          <p>Application mobile de suivi vaccinal multi-profils, avec rappels automatiques des prochaines doses.</p>
+          <ul class="chips"><li>Flutter</li><li>Dart</li></ul>
+          <div class="links"><a class="btn btn-ghost btn-sm" href="https://github.com/ouma-bg/vaccination_reminder_app_version_modifi-" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="block" id="certifications">
+  <div class="container">
+    <p class="eyebrow">Certifications &amp; badges</p>
+    <h2 class="title">Cloud, IA et sécurité</h2>
+    <p class="sub">Badges officiels vérifiables sur Credly. Cliquez sur un badge pour voir sa preuve.</p>
+
+    <div class="cert-group">
+      <h3>AWS Academy · Cloud</h3>
+      <div class="certs">
+        <a class="cert" href="https://www.credly.com/badges/78b8e4b3-cc5a-407f-9e48-4ca06341ba5d" target="_blank" rel="noopener">
+          <span class="badge"><img src="https://images.credly.com/images/fcafd0c9-42da-4703-a191-0c397203dc1b/blob" alt="" loading="lazy" width="112" height="112"></span>
+          <strong>Cloud Architecting</strong><span class="issuer">AWS Academy Graduate · sept. 2026</span><span class="verify">Vérifier le badge →</span></a>
+        <a class="cert" href="https://www.credly.com/badges/5b62c2fd-6f41-4cfb-b704-3de556bafd16" target="_blank" rel="noopener">
+          <span class="badge"><img src="https://images.credly.com/images/bb3211c0-a562-44ec-a8b5-df54deb0e5e9/blob" alt="" loading="lazy" width="112" height="112"></span>
+          <strong>Cloud Developing</strong><span class="issuer">AWS Academy Graduate · sept. 2026</span><span class="verify">Vérifier le badge →</span></a>
+        <a class="cert" href="https://www.credly.com/badges/13cd2c0c-67f7-4178-9762-deb8f8cae491" target="_blank" rel="noopener">
+          <span class="badge"><img src="https://images.credly.com/images/e3541a0c-dd4a-4820-8052-5001006efc85/blob" alt="" loading="lazy" width="112" height="112"></span>
+          <strong>Cloud Foundations</strong><span class="issuer">AWS Academy Graduate · août 2026</span><span class="verify">Vérifier le badge →</span></a>
+        <a class="cert" href="https://www.credly.com/badges/e80cfe5d-3dc3-4af2-ae4c-2a860018f1e0" target="_blank" rel="noopener">
+          <span class="badge"><img src="https://images.credly.com/images/42676763-0f40-42e2-8ddb-a0005a572759/blob" alt="" loading="lazy" width="112" height="112"></span>
+          <strong>Engineering Operations Technician</strong><span class="issuer">AWS Academy Graduate · déc. 2025</span><span class="verify">Vérifier le badge →</span></a>
+      </div>
+    </div>
+
+    <div class="cert-group">
+      <h3>AWS Academy · Intelligence artificielle</h3>
+      <div class="certs">
+        <a class="cert" href="https://www.credly.com/badges/047a9f32-3a84-482c-a479-ae8b20729752" target="_blank" rel="noopener">
+          <span class="badge"><img src="https://images.credly.com/images/683b2e3c-0d28-42a2-ab84-7203a209f9d0/blob" alt="" loading="lazy" width="112" height="112"></span>
+          <strong>Machine Learning for NLP</strong><span class="issuer">AWS Academy Graduate · juil. 2026</span><span class="verify">Vérifier le badge →</span></a>
+        <a class="cert" href="https://www.credly.com/badges/753d1fa6-6692-4244-94b9-993625569221" target="_blank" rel="noopener">
+          <span class="badge"><img src="https://images.credly.com/images/7fa09e71-4149-4d59-9066-14fc8a3e0f39/blob" alt="" loading="lazy" width="112" height="112"></span>
+          <strong>Generative AI Foundations</strong><span class="issuer">AWS Academy Graduate · avr. 2026</span><span class="verify">Vérifier le badge →</span></a>
+        <a class="cert" href="https://www.credly.com/badges/e5110daf-24f7-4e28-96af-95320875f159" target="_blank" rel="noopener">
+          <span class="badge"><img src="https://images.credly.com/images/727c2754-d727-4e27-a1aa-3de2425ce239/blob" alt="" loading="lazy" width="112" height="112"></span>
+          <strong>Machine Learning Foundations</strong><span class="issuer">AWS Academy Graduate · avr. 2026</span><span class="verify">Vérifier le badge →</span></a>
+      </div>
+    </div>
+
+    <div class="cert-group">
+      <h3>Google Cloud · Labs pratiques</h3>
+      <div class="certs">
+        <a class="cert lab" href="https://www.credly.com/badges/0d7492cd-0ed9-4b72-8b9d-99ae1d913269" target="_blank" rel="noopener">
+          <span class="badge"><img src="https://images.credly.com/images/f1dbea96-0ef4-4857-bb85-3d208a82de10/image.png" alt="" loading="lazy" width="112" height="112"></span>
+          <strong>Implement Cloud Security Fundamentals on Google Cloud</strong><span class="issuer">Skill badge Google Cloud · nov. 2026</span><span class="verify">Vérifier le badge →</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="block alt" id="competences">
+  <div class="container">
+    <p class="eyebrow">Compétences</p>
+    <h2 class="title">Stack technique</h2>
+    <p class="sub">Les outils que j'ai utilisés dans mes stages et mes projets.</p>
+    <div class="skills">
+      <div class="skill"><h3>IA &amp; Machine Learning</h3><ul class="chips"><li>Scikit-learn</li><li>XGBoost</li><li>PyTorch</li><li>TensorFlow</li><li>Keras</li><li>CNN</li><li>YOLO</li></ul></div>
+      <div class="skill"><h3>IA générative</h3><ul class="chips"><li>RAG</li><li>LLM</li><li>Appel d'outils</li><li>API Groq</li><li>NLP</li></ul></div>
+      <div class="skill"><h3>Back-end &amp; API</h3><ul class="chips"><li>FastAPI</li><li>Flask</li><li>Spring Boot</li><li>Node.js</li><li>PHP</li><li>API REST</li></ul></div>
+      <div class="skill"><h3>Front-end &amp; Mobile</h3><ul class="chips"><li>React</li><li>JavaScript</li><li>HTML / CSS</li><li>React Native</li><li>Flutter</li></ul></div>
+      <div class="skill"><h3>Données</h3><ul class="chips"><li>Python</li><li>pandas</li><li>NumPy</li><li>MySQL</li><li>Oracle</li><li>Power BI</li></ul></div>
+      <div class="skill"><h3>DevOps, Cloud &amp; IoT</h3><ul class="chips"><li>Docker</li><li>Git / GitHub</li><li>n8n</li><li>AWS</li><li>Google Cloud</li><li>MQTT</li><li>ESP32</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="block" id="formation">
+  <div class="container">
+    <p class="eyebrow">Formation</p>
+    <h2 class="title">Parcours académique</h2>
+    <div class="edu" style="margin-top:28px">
+      <article class="card">
+        <span class="date">2024 – 2027</span>
+        <h3>Cycle ingénieur ISIC</h3>
+        <p><strong>ENSA El Jadida</strong> — Ingénierie des Systèmes d'Information et de Communication</p>
+        <p style="color:var(--muted)">IA, développement logiciel, cloud, DevOps, réseaux, IoT.</p>
+      </article>
+      <article class="card">
+        <span class="date">2022 – 2024</span>
+        <h3>Classes préparatoires intégrées</h3>
+        <p><strong>ENSA El Jadida</strong></p>
+        <p style="color:var(--muted)">Langues : arabe (maternelle), français (courant), anglais (opérationnel).</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="block" id="contact" style="padding-top:20px">
+  <div class="container">
+    <div class="contact">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Parlons de votre sujet de PFE</h2>
+        <p>Je suis disponible pour un stage de fin d'études de 6 mois à partir de février 2027, partout au Maroc.</p>
+      </div>
+      <ul>
+        <li><a href="mailto:ikrambouhadri78@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>ikrambouhadri78@gmail.com</a></li>
+        <li><a href="tel:+212762083960"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+212 762 083 960</a></li>
+        <li><a href="https://github.com/ikram244" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>github.com/ikram244</a></li>
+        <li><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>El Jadida · mobile partout au Maroc</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Ikram Bouhadri · Portfolio</footer>
+
+<script>
+(function(){
+  var t=document.querySelector('.nav-toggle'), m=document.getElementById('menu');
+  t.addEventListener('click',function(){var o=m.classList.toggle('open');t.setAttribute('aria-expanded',o);});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('open');t.setAttribute('aria-expanded','false');}});
+  var btns=document.querySelectorAll('.filters button'), cards=document.querySelectorAll('#projets .proj');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-filter');
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    cards.forEach(function(c){c.hidden = !(f==='all' || (' '+c.getAttribute('data-cat')+' ').indexOf(' '+f+' ')>-1);});
+  });});
+})();
+</script>
+</body>
+</html>
