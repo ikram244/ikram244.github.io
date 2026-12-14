@@ -161,6 +161,17 @@ h2.title{font-size:clamp(28px,3.4vw,38px);line-height:1.15;color:var(--ink);marg
 .contact svg{flex:0 0 20px}
 @media (max-width:860px){.contact{grid-template-columns:1fr}}
 footer{padding:36px 0 48px;text-align:center;font-size:14px;color:var(--muted)}
+/* MEDIA */
+.media{position:relative;aspect-ratio:16/9;background:#1c1317;overflow:hidden}
+.media video,.media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#1c1317}
+.media-duo{display:grid;grid-template-columns:1fr;gap:2px;background:#1c1317}
+.media-duo figure{margin:0;position:relative}
+.media-duo figcaption{position:absolute;left:8px;top:8px;z-index:2;font-size:12px;font-weight:700;color:#fff;background:rgba(28,19,23,.75);padding:3px 8px;border-radius:6px}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.gallery a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:var(--blush-2)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .2s ease}
+.gallery a:hover img{transform:scale(1.04)}
+@media (max-width:620px){.gallery{grid-template-columns:1fr 1fr}.media-duo{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -274,13 +285,14 @@ footer{padding:36px 0 48px;text-align:center;font-size:14px;color:var(--muted)}
             <span class="date">Juin – juillet 2025</span>
           </div>
           <p class="mission">Réseaux &amp; supervision informatique</p>
+<div class="gallery"><a href="https://poetic-valkyrie-7454c7.netlify.app/images/gns3.png" target="_blank" rel="noopener"><img src="https://poetic-valkyrie-7454c7.netlify.app/images/gns3.png" alt="Topologie réseau sous GNS3" loading="lazy"></a><a href="https://poetic-valkyrie-7454c7.netlify.app/images/prtg.png" target="_blank" rel="noopener"><img src="https://poetic-valkyrie-7454c7.netlify.app/images/prtg.png" alt="Supervision dans PRTG Network Monitor" loading="lazy"></a><a href="https://poetic-valkyrie-7454c7.netlify.app/images/rapport.png" target="_blank" rel="noopener"><img src="https://poetic-valkyrie-7454c7.netlify.app/images/rapport.png" alt="Rapport de stage" loading="lazy"></a><a href="https://poetic-valkyrie-7454c7.netlify.app/images/contenu.png" target="_blank" rel="noopener"><img src="https://poetic-valkyrie-7454c7.netlify.app/images/contenu.png" alt="Contenu du rapport de stage" loading="lazy"></a></div>
           <ul class="points">
             <li>Supervision d'un réseau virtuel avec GNS3 et PRTG Network Monitor.</li>
             <li>Configuration SNMP sur switch Cisco, simulation de pannes et analyse de trafic (VMware).</li>
           </ul>
           <div class="job-foot">
             <ul class="chips" aria-label="Technologies"><li>GNS3</li><li>PRTG</li><li>SNMP</li><li>Cisco</li><li>VMware</li></ul>
-            <a class="btn btn-ghost btn-sm" href="images/Rapport_Stage_OCP.pdf" target="_blank" rel="noopener">Rapport de stage (PDF)</a>
+            <a class="btn btn-ghost btn-sm" href="https://poetic-valkyrie-7454c7.netlify.app/images/Rapport_Stage_OCP.pdf" target="_blank" rel="noopener">Rapport de stage (PDF)</a>
           </div>
         </article>
       </div>
@@ -338,6 +350,8 @@ footer{padding:36px 0 48px;text-align:center;font-size:14px;color:var(--muted)}
 
     <div class="grid3">
       <article class="proj" data-cat="ia">
+<div class="media"><iframe src="https://www.youtube-nocookie.com/embed/4KJfmuRVJ6s" title="Démo du chatbot RAG pour étudiants" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+
         <div class="body">
           <div class="meta"><span>IA générative</span></div>
           <h3>Chatbot RAG pour étudiants</h3>
@@ -347,6 +361,8 @@ footer{padding:36px 0 48px;text-align:center;font-size:14px;color:var(--muted)}
         </div>
       </article>
       <article class="proj" data-cat="ia">
+<div class="media"><video controls preload="metadata" playsinline aria-label="Démo de la détection de pneumonie"><source src="https://poetic-valkyrie-7454c7.netlify.app/images/demo_pneumonia_detection_system - Copie.mp4" type="video/mp4"></video></div>
+
         <div class="body">
           <div class="meta"><span>Deep Learning</span></div>
           <h3>Détection de pneumonie</h3>
@@ -356,6 +372,10 @@ footer{padding:36px 0 48px;text-align:center;font-size:14px;color:var(--muted)}
         </div>
       </article>
       <article class="proj" data-cat="web">
+<div class="media-duo"><figure><figcaption>Admin</figcaption><div class="media"><video controls preload="metadata" playsinline aria-label="Démo ENSAJ Event, partie administrateur"><source src="https://poetic-valkyrie-7454c7.netlify.app/images/Partie_Admin.mp4" type="video/mp4"></video></div>
+</figure><figure><figcaption>Utilisateur</figcaption><div class="media"><video controls preload="metadata" playsinline aria-label="Démo ENSAJ Event, partie utilisateur"><source src="https://poetic-valkyrie-7454c7.netlify.app/images/Partie_User.mp4" type="video/mp4"></video></div>
+</figure></div>
+
         <div class="body">
           <div class="meta"><span>Web</span></div>
           <h3>ENSAJ Event</h3>
@@ -363,11 +383,13 @@ footer{padding:36px 0 48px;text-align:center;font-size:14px;color:var(--muted)}
           <ul class="chips"><li>PHP POO</li><li>MySQL</li><li>Bootstrap</li></ul>
           <div class="links">
             <a class="btn btn-ghost btn-sm" href="https://github.com/ikram244/app_ensaj_events" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn btn-ghost btn-sm" href="images/Gestion_Events_ENSAJ_Rapport.pdf" target="_blank" rel="noopener">Rapport</a>
+            <a class="btn btn-ghost btn-sm" href="https://poetic-valkyrie-7454c7.netlify.app/images/Gestion_Events_ENSAJ_Rapport.pdf" target="_blank" rel="noopener">Rapport</a>
           </div>
         </div>
       </article>
       <article class="proj" data-cat="web">
+<div class="media"><iframe src="https://www.youtube-nocookie.com/embed/O5NX3svRpQo" title="Démo de Waqt Al Khayr" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+
         <div class="body">
           <div class="meta"><span>Web</span></div>
           <h3>Waqt Al Khayr</h3>
@@ -377,6 +399,8 @@ footer{padding:36px 0 48px;text-align:center;font-size:14px;color:var(--muted)}
         </div>
       </article>
       <article class="proj" data-cat="web">
+<div class="media"><iframe src="https://www.youtube-nocookie.com/embed/OYkk3l9eitw" title="Démo de Vaccination Reminder" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+
         <div class="body">
           <div class="meta"><span>Mobile</span></div>
           <h3>Vaccination Reminder</h3>
